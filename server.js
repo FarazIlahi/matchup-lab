@@ -12,9 +12,18 @@ const app = express();
 const port = process.env.PORT || 3000;
 const mongoUri = process.env.MONGODB_URI;
 const databaseName = process.env.MONGODB_DB || "matchupLab";
+const isProduction = process.env.NODE_ENV === "production";
 
-if (!process.env.SESSION_SECRET) {
+if (isProduction && !process.env.SESSION_SECRET) {
+  throw new Error("SESSION_SECRET is required when NODE_ENV is production.");
+}
+
+if (!process.env.SESSION_SECRET && !isProduction) {
   console.warn("SESSION_SECRET is missing. Add it to .env before deployment.");
+}
+
+if (isProduction) {
+  app.set("trust proxy", 1);
 }
 
 app.use(express.json());
@@ -26,7 +35,7 @@ const sessionOptions = {
   cookie: {
     httpOnly: true,
     sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
+    secure: isProduction,
     maxAge: 1000 * 60 * 60 * 24 * 7
   }
 };
