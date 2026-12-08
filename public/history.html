@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>History · Matchup Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="js/site.js" defer></script>
+  <script src="js/history.js" defer></script>
+</head>
+<body class="auth-pending" data-protected="true">
+  <header class="site-header app-header">
+    <a class="brand" href="dashboard.html"><span class="brand-mark">M</span> Matchup Lab</a>
+    <nav class="app-nav" aria-label="Main navigation"><a href="dashboard.html">Overview</a><a class="active" href="history.html">History</a><a href="new-matchup.html">New matchup</a></nav>
+    <div class="header-account"><span class="user-pill"><span class="user-dot"></span><span data-user-name>Player</span></span><button class="text-button" data-logout type="button">Sign out</button></div>
+  </header>
+
+  <main class="app-main">
+    <div class="page-heading compact-heading"><div><p class="eyebrow">YOUR SAVED BUILDS</p><h1>Matchup history</h1><p>Open a saved lineup to review its analysis.</p></div><a class="button button-orange" href="new-matchup.html">Create matchup <span aria-hidden="true">→</span></a></div>
+    <section class="content-panel">
+      <div class="section-heading"><div><p class="eyebrow">ALL MATCHUPS</p><h2>Your library</h2></div><button id="refresh-history" class="button button-outline" type="button">Refresh</button></div>
+      <section class="history-filters" aria-label="Filter saved matchups">
+        <label class="history-search-field">Search games
+          <input id="history-search" type="search" placeholder="Title, player, or agent">
+        </label>
+        <label>Map
+          <select id="history-map"><option value="">All maps</option></select>
+        </label>
+        <label>Analysis result
+          <select id="history-result">
+            <option value="">Any result</option>
+            <option value="Team A">Team A edge</option>
+            <option value="Team B">Team B edge</option>
+            <option value="Even">Even matchup</option>
+            <option value="pending">Analysis pending</option>
+          </select>
+        </label>
+        <label>From<input id="history-from" type="date"></label>
+        <label>To<input id="history-to" type="date"></label>
+        <label>Sort
+          <select id="history-sort">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+          </select>
+        </label>
+        <button id="clear-history-filters" class="button button-outline history-clear" type="button">Clear filters</button>
+      </section>
+      <p id="history-count" class="history-count" aria-live="polite"></p>
+      <p id="history-message" class="subtle-message" aria-live="polite">Loading your matchups…</p>
+      <div id="history-list" class="matchup-list"></div>
+    </section>
+  </main>
+  <dialog id="delete-dialog" class="confirm-dialog" aria-labelledby="delete-dialog-title" aria-describedby="delete-dialog-description">
+    <div class="confirm-dialog-mark" aria-hidden="true">!</div>
+    <p class="eyebrow">DELETE SAVED MATCHUP</p>
+    <h2 id="delete-dialog-title">Are you sure?</h2>
+    <p id="delete-dialog-description" class="confirm-dialog-copy">This matchup and its analysis will be permanently deleted.</p>
+    <p id="delete-dialog-message" class="subtle-message" aria-live="polite"></p>
+    <div class="confirm-dialog-actions">
+      <button id="cancel-delete" class="button button-outline" type="button">Keep matchup</button>
+      <button id="confirm-delete" class="button button-danger" type="button">Delete matchup</button>
+    </div>
+  </dialog>
+  <footer class="site-footer">Independent fan project. Not affiliated with or sponsored by Riot Games.</footer>
+</body>
+</html>

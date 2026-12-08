@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard · Matchup Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="js/site.js" defer></script>
+  <script src="js/dashboard.js" defer></script>
+</head>
+<body class="auth-pending" data-protected="true">
+  <header class="site-header app-header">
+    <a class="brand" href="dashboard.html"><span class="brand-mark">M</span> Matchup Lab</a>
+    <nav class="app-nav" aria-label="Main navigation"><a class="active" href="dashboard.html">Overview</a><a href="history.html">History</a><a href="new-matchup.html">New matchup</a></nav>
+    <div class="header-account"><span class="user-pill"><span class="user-dot"></span><span data-user-name>Player</span></span><button class="text-button" data-logout type="button">Sign out</button></div>
+  </header>
+
+  <main class="app-main">
+    <div class="page-heading dashboard-heading">
+      <div><p class="eyebrow">YOUR MATCHUP DESK</p><h1>Welcome back, <span data-user-name>Player</span>.</h1><p>Build a lineup, compare both sides, and keep your analyses in one place.</p></div>
+      <a class="button button-orange" href="new-matchup.html">Create matchup <span aria-hidden="true">→</span></a>
+    </div>
+
+    <section class="stat-row" aria-label="Your matchup summary">
+      <article class="stat-card"><span class="stat-label">SAVED MATCHUPS</span><strong id="matchup-count">—</strong><span class="stat-foot">in your history</span></article>
+      <article class="stat-card"><span class="stat-label">MOST RECENT MAP</span><strong id="recent-map">—</strong><span class="stat-foot">from your last saved matchup</span></article>
+      <article class="stat-card stat-note"><span class="stat-label">HOW THE PREDICTION WORKS</span><p>Gemini reviews the ranks, agents, map, and notes you provide. Its pick is an estimate, not a match result.</p></article>
+    </section>
+
+    <section class="content-panel">
+      <div class="section-heading"><div><p class="eyebrow">PICK UP WHERE YOU LEFT OFF</p><h2>Recent matchups</h2></div><a class="text-link" href="history.html">View all →</a></div>
+      <p id="dashboard-message" class="subtle-message" data-page-message aria-live="polite">Loading your matchups…</p>
+      <div id="recent-matchups" class="matchup-list"></div>
+    </section>
+  </main>
+  <footer class="site-footer">Independent fan project. Not affiliated with or sponsored by Riot Games.</footer>
+</body>
+</html>

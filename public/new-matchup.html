@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Build a matchup | Matchup Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="js/site.js" defer></script>
+  <script src="js/new-matchup.js" defer></script>
+</head>
+<body class="auth-pending" data-protected="true">
+  <header class="site-header app-header">
+    <a class="brand" href="dashboard.html"><span class="brand-mark">M</span> Matchup Lab</a>
+    <nav class="app-nav" aria-label="Main navigation"><a href="dashboard.html">Overview</a><a href="history.html">History</a><a class="active" href="new-matchup.html">New matchup</a></nav>
+    <div class="header-account"><span class="user-pill"><span class="user-dot"></span><span data-user-name>Player</span></span><button class="text-button" data-logout type="button">Sign out</button></div>
+  </header>
+
+  <main class="app-main form-main builder-main">
+    <div class="page-heading builder-heading">
+      <div>
+        <p class="eyebrow">MATCHUP BUILDER <span class="builder-status"><span class="live-dot"></span> YOUR PICKS, YOUR CALL</span></p>
+        <h1>Build your five.</h1>
+        <p>Choose a map, draft both lineups, and see what Gemini notices.</p>
+      </div>
+      <a class="back-link" href="dashboard.html">← Back to overview</a>
+    </div>
+
+    <form id="matchup-form" class="matchup-form">
+      <section class="builder-match-card" aria-labelledby="match-details-title">
+        <div class="builder-match-fields">
+          <div class="builder-section-label"><span class="builder-step">01</span><div><p class="eyebrow">SET THE SCENE</p><h2 id="match-details-title">Where are we playing?</h2></div></div>
+          <div class="builder-field-row">
+            <div class="builder-field">Map
+              <div class="map-control-row">
+                <select id="map-input" name="map" required aria-label="Choose a map"></select>
+                <button id="randomize-map" class="utility-button" type="button" aria-label="Randomize map" title="Randomize map">⤨</button>
+              </div>
+            </div>
+            <label class="builder-field matchup-title-field">Matchup name <span class="label-hint">optional</span>
+              <input name="title" maxlength="60" placeholder="Friday night showdown">
+            </label>
+          </div>
+          <p class="builder-hint">Your lineups are saved to your account. You can use any player names—or leave them blank.</p>
+        </div>
+        <div class="map-preview" id="map-preview" aria-live="polite">
+          <img id="map-art" alt="" hidden>
+          <div class="map-preview-shade"></div>
+          <span class="map-preview-label">SELECTED MAP</span>
+          <strong id="map-preview-name">Choose your battleground</strong>
+          <span id="map-preview-caption">A map makes the matchup yours.</span>
+        </div>
+      </section>
+
+      <div class="draft-intro">
+        <div><p class="eyebrow">02 · PICK YOUR SIDES</p><h2>Set the lineups</h2></div>
+        <p>Open a player card to choose an agent and rank. Names and playstyle notes are optional.</p>
+      </div>
+
+      <div class="team-form-grid builder-team-grid">
+        <section class="content-panel team-form-panel team-blue-panel draft-team" aria-labelledby="team-a-title">
+          <div class="team-heading draft-team-heading">
+            <span class="team-number">A</span>
+            <div><p class="eyebrow">ATTACK / DEFENSE</p><h2 id="team-a-title">Team A</h2></div>
+            <div class="team-heading-actions"><span class="roster-count" id="team-a-count">0 / 5 ready</span><button class="utility-button team-randomize" type="button" data-randomize-team="teamA">⤨ Randomize team</button></div>
+          </div>
+          <div id="team-a-players" class="player-form-list"></div>
+          <p class="team-draft-note" id="team-a-note">Pick agents and ranks to fill this side.</p>
+        </section>
+
+        <section class="content-panel team-form-panel team-red-panel draft-team" aria-labelledby="team-b-title">
+          <div class="team-heading draft-team-heading">
+            <span class="team-number">B</span>
+            <div><p class="eyebrow">ATTACK / DEFENSE</p><h2 id="team-b-title">Team B</h2></div>
+            <div class="team-heading-actions"><span class="roster-count" id="team-b-count">0 / 5 ready</span><button class="utility-button team-randomize" type="button" data-randomize-team="teamB">⤨ Randomize team</button></div>
+          </div>
+          <div id="team-b-players" class="player-form-list"></div>
+          <p class="team-draft-note" id="team-b-note">Pick agents and ranks to fill this side.</p>
+        </section>
+      </div>
+
+      <div class="builder-bottom">
+        <div class="builder-bottom-copy">
+          <span class="builder-bottom-mark">✦</span>
+          <div><strong>Ready for the read?</strong><p id="submit-message" class="subtle-message" aria-live="polite">Gemini will compare the details you provide. It’s an estimate, not a guaranteed result.</p></div>
+        </div>
+        <div class="builder-actions">
+          <button id="sample-button" class="button button-outline" type="button">Try a sample</button>
+          <a id="saved-matchup-link" class="text-link" hidden>Open saved matchup →</a>
+          <button id="submit-matchup-button" class="button button-orange" type="submit">Analyze matchup <span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+      <section id="analysis-progress" class="analysis-progress" role="status" aria-live="polite" hidden>
+        <span class="thinking-spinner" aria-hidden="true"></span>
+        <div class="analysis-progress-copy"><strong id="analysis-progress-title">Getting your matchup ready…</strong><p id="analysis-progress-detail">The timer shows how long the analysis has been running.</p></div>
+        <span class="elapsed-time">Elapsed <strong id="analysis-elapsed">0:00</strong></span>
+        <span class="progress-shimmer" aria-hidden="true"></span>
+      </section>
+    </form>
+  </main>
+  <footer class="site-footer">Independent fan project. Not affiliated with or sponsored by Riot Games.</footer>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f1eb">
+  <title>Matchup Lab</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Matchup Lab home"><span class="brand-mark">M</span> Matchup Lab</a>
+    <nav class="header-actions" aria-label="Account">
+      <a class="text-link" href="login.html">Sign in</a>
+      <a class="button button-dark button-small" href="signup.html">Create account</a>
+    </nav>
+  </header>
+
+  <main class="landing-wrap">
+    <section class="landing-hero">
+      <div class="hero-copy">
+        <p class="eyebrow">A FAN-MADE MATCHUP TOOL</p>
+        <h1>Build a match.<br><span>See the matchup.</span></h1>
+        <p class="hero-description">Put two custom teams on the same map and get an AI breakdown of where each side may have an edge.</p>
+        <div class="hero-actions">
+          <a class="button button-orange" href="signup.html">Build your first matchup <span aria-hidden="true">→</span></a>
+          <a class="text-link" href="login.html">Already have an account?</a>
+        </div>
+        <p class="small-note">Create a hypothetical matchup with player names, ranks, agents, and a map. No Riot account connection is needed.</p>
+      </div>
+      <aside class="hero-card" aria-label="Example matchup summary">
+        <div class="example-top"><span class="live-dot"></span> SAMPLE MATCHUP <span class="example-map">MAP: ASCENT</span></div>
+        <div class="example-team team-blue"><span>01</span><div><strong>TEAM NORTH</strong><small>balanced roles · steady ranks</small></div><b>VS</b></div>
+        <div class="example-team team-red"><span>02</span><div><strong>TEAM SOUTH</strong><small>aggressive picks · uneven ranks</small></div></div>
+        <div class="example-verdict"><span class="verdict-label">AI ESTIMATE</span><strong>Small edge: North</strong><p>Team balance may matter more than the individual agent picks in this setup.</p></div>
+        <p class="example-disclaimer">Illustrative example only. Matchup Lab does not predict guaranteed results.</p>
+      </aside>
+    </section>
+
+    <section class="landing-details" aria-label="How Matchup Lab works">
+      <article><span class="number-tag">01</span><h2>Set the lineup</h2><p>Choose a map and enter each player’s rank and agent.</p></article>
+      <article><span class="number-tag">02</span><h2>Get a breakdown</h2><p>Gemini weighs the details you provide and explains its estimate.</p></article>
+      <article><span class="number-tag">03</span><h2>Keep your matchups</h2><p>Your account saves the lineups and analyses you want to revisit.</p></article>
+    </section>
+  </main>
+
+  <footer class="site-footer">Matchup Lab is an independent fan project. It is not affiliated with or sponsored by Riot Games.</footer>
+</body>
+</html>

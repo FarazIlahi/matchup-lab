@@ -1,0 +1,74 @@
+require("dotenv").config();
+
+const express = require("express");
+const path = require("path");
+const session = require("express-session");
+const MongoStore = require("connect-mongo");
+const { connectToDatabase } = require("./src/db");
+const createAuthRouter = require("./src/auth");
+const createMatchupRouter = require("./src/matchups");
+
+const app = express();
+const port = process.env.PORT || 3000;
+const mongoUri = process.env.MONGODB_URI;
+const databaseName = process.env.MONGODB_DB || "matchupLab";
+
+if (!process.env.SESSION_SECRET) {
+  console.warn("SESSION_SECRET is missing. Add it to .env before deployment.");
+}
+
+app.use(express.json());
+
+const sessionOptions = {
+  secret: process.env.SESSION_SECRET || "local-preview-secret-change-before-deploy",
+  resave: false,
+  saveUninitialized: false,
+  cookie: {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    maxAge: 1000 * 60 * 60 * 24 * 7
+  }
+};
+
+if (mongoUri) {
+  sessionOptions.store = MongoStore.create({
+    mongoUrl: mongoUri,
+    dbName: databaseName,
+    collectionName: "sessions"
+  });
+} else {
+  console.warn("MONGODB_URI is missing. Account and save features are unavailable.");
+}
+
+app.use(session(sessionOptions));
+app.use(express.static(path.join(__dirname, "public")));
+
+app.get("/api/status", (req, res) => {
+  res.json({
+    app: "Matchup Lab",
+    server: "running",
+    databaseConfigured: Boolean(mongoUri),
+    geminiConfigured: Boolean(process.env.GEMINI_API_KEY && process.env.GEMINI_MODEL)
+  });
+});
+
+app.use("/api/auth", createAuthRouter());
+app.use("/api/matchups", createMatchupRouter());
+
+async function startServer() {
+  if (mongoUri) {
+    try {
+      await connectToDatabase(mongoUri, databaseName);
+      console.log("Connected to MongoDB.");
+    } catch (error) {
+      console.error("Could not connect to MongoDB:", error.message);
+    }
+  }
+
+  app.listen(port, "0.0.0.0", () => {
+    console.log(`Matchup Lab is running at http://localhost:${port}`);
+  });
+}
+
+startServer();

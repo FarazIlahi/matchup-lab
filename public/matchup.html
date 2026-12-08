@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Matchup analysis | Matchup Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="js/site.js" defer></script>
+  <script src="js/matchup.js" defer></script>
+</head>
+<body class="auth-pending" data-protected="true">
+  <header class="site-header app-header">
+    <a class="brand" href="dashboard.html"><span class="brand-mark">M</span> Matchup Lab</a>
+    <nav class="app-nav" aria-label="Main navigation"><a href="dashboard.html">Overview</a><a href="history.html">History</a><a href="new-matchup.html">New matchup</a></nav>
+    <div class="header-account"><span class="user-pill"><span class="user-dot"></span><span data-user-name>Player</span></span><button class="text-button" data-logout type="button">Sign out</button></div>
+  </header>
+
+  <main class="app-main">
+    <div class="page-heading compact-heading">
+      <div><p class="eyebrow">MATCHUP REPORT</p><h1 id="matchup-title">Loading matchup.</h1><p id="matchup-meta" class="subtle-message"></p></div>
+      <a class="back-link" href="history.html">← Matchup history</a>
+    </div>
+    <p id="page-message" class="subtle-message" data-page-message aria-live="polite"></p>
+
+    <section class="lineup-section" aria-labelledby="lineup-section-title">
+      <div class="lineup-section-heading"><div><p class="eyebrow">THE MATCHUP</p><h2 id="lineup-section-title">Meet the lineups</h2></div><p>Keep these players in mind as you read Gemini's breakdown.</p></div>
+      <div class="report-grid lineup-report">
+        <article class="content-panel roster-panel"><div class="section-heading"><div><p class="eyebrow">LINEUP</p><h2>Team A</h2></div><span class="side-label side-blue">BLUE SIDE</span></div><div id="report-team-a" class="report-roster"></div></article>
+        <article class="content-panel roster-panel"><div class="section-heading"><div><p class="eyebrow">LINEUP</p><h2>Team B</h2></div><span class="side-label side-red">RED SIDE</span></div><div id="report-team-b" class="report-roster"></div></article>
+      </div>
+    </section>
+
+    <section id="analysis-empty" class="content-panel empty-analysis analysis-empty" hidden>
+      <div><p class="eyebrow">NO ANALYSIS YET</p><h2>Ready for Gemini’s read?</h2><p>Your saved lineups are here. Ask Gemini to compare them and explain the main factors.</p></div>
+      <button id="analyze-button" class="button button-dark" type="button">Generate analysis</button>
+    </section>
+
+    <section id="analysis-progress" class="analysis-progress report-progress" role="status" aria-live="polite" hidden>
+      <span class="thinking-spinner" aria-hidden="true"></span>
+      <div class="analysis-progress-copy"><strong id="analysis-progress-title">Gemini is reviewing both lineups…</strong><p id="analysis-progress-detail">Usually a few seconds. The app retries once if Gemini is slow or temporarily busy.</p></div>
+      <span class="elapsed-time">Elapsed <strong id="analysis-elapsed">0:00</strong></span>
+      <span class="progress-shimmer" aria-hidden="true"></span>
+    </section>
+
+    <section id="analysis-panel" class="content-panel analysis-panel digest-analysis" hidden>
+      <header class="analysis-verdict" id="analysis-verdict" data-winner="even">
+        <div class="verdict-main">
+          <p class="eyebrow">GEMINI’S READ</p>
+          <h2 id="analysis-winner"></h2>
+          <span id="analysis-side-badge" class="verdict-side-badge">EVEN MATCHUP</span>
+        </div>
+        <div class="verdict-edge"><span>ESTIMATED EDGE</span><strong id="analysis-advantage"></strong><div class="verdict-meter" id="verdict-meter" role="img" aria-label="No clear edge"><i></i><i></i><i></i></div></div>
+      </header>
+
+      <section class="analysis-lineup-snapshot" aria-label="Team agent lineups">
+        <div class="snapshot-team snapshot-team-a"><span class="snapshot-team-label">TEAM A <small>5 agents</small></span><div id="analysis-team-a-agents" class="snapshot-agent-list"></div></div>
+        <div class="snapshot-center"><span>VS</span><strong id="analysis-map-name">MAP</strong></div>
+        <div class="snapshot-team snapshot-team-b"><span class="snapshot-team-label">TEAM B <small>5 agents</small></span><div id="analysis-team-b-agents" class="snapshot-agent-list"></div></div>
+      </section>
+
+      <section class="analysis-summary-card" aria-labelledby="quick-read-title">
+        <span class="summary-mark" aria-hidden="true">↗</span>
+        <div class="summary-copy"><p class="eyebrow" id="quick-read-title">THE SHORT VERSION</p><p id="analysis-summary" class="analysis-summary"></p></div>
+      </section>
+
+      <section class="analysis-highlight" aria-labelledby="highlight-title">
+        <span class="highlight-icon" aria-hidden="true">✦</span>
+        <div><p class="eyebrow">THE BIGGEST FACTOR</p><p id="analysis-biggest-factor" class="highlight-copy"></p></div>
+      </section>
+
+      <section class="analysis-all-factors" aria-labelledby="factors-title">
+        <div class="report-section-heading"><span class="heading-marker">01</span><div><p class="eyebrow">THE BREAKDOWN</p><h3 id="factors-title">What shaped the read?</h3></div></div>
+        <ul id="analysis-factors" class="analysis-factor-list"></ul>
+      </section>
+
+      <section class="analysis-all-wins" aria-labelledby="win-conditions-title">
+        <div class="report-section-heading"><span class="heading-marker">02</span><div><p class="eyebrow">THE GAME PLAN</p><h3 id="win-conditions-title">How each team can win</h3></div></div>
+        <div class="win-condition-grid">
+          <article class="win-condition-card win-condition-a"><h4><span>A</span> Team A</h4><ul id="analysis-team-a"></ul></article>
+          <article class="win-condition-card win-condition-b"><h4><span>B</span> Team B</h4><ul id="analysis-team-b"></ul></article>
+        </div>
+      </section>
+      <p class="report-disclaimer">This is an AI estimate based on the details you submitted. It isn’t a guaranteed result or a live-data prediction.</p>
+    </section>
+
+  </main>
+  <footer class="site-footer">Independent fan project. Not affiliated with or sponsored by Riot Games.</footer>
+</body>
+</html>
