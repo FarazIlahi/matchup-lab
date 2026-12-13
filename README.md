@@ -73,13 +73,15 @@ Add the service's outbound IP ranges to the MongoDB Atlas project's **Security >
 
 ## Demo account
 
-The project memo requires a test account with username `test` and password `test`. To create it in the same Atlas database used by Render, set `MONGODB_URI` and `MONGODB_DB` in your local `.env` to that database, make sure Atlas permits your computer's current IP, and run:
+The project memo requires a test account with username `test` and password `test`. After the server successfully connects to MongoDB, it automatically creates this account if missing and resets its password to `test`. The password is stored as a bcrypt hash. The account is intended only for the class demonstration.
+
+You do not need to run a separate seed command for normal startup. To manually create or reset the demo account, configure `.env` to point to the intended database, make sure Atlas permits your computer's current IP, and run:
 
 ```bash
 npm run seed:demo
 ```
 
-The script stores a bcrypt password hash, not the plain-text password. It creates the account if it is missing and resets the password hash to `test` each time it runs. Run it only against the database you intend to use for the class demo. Verify the credentials by signing in through the deployed app before submitting them. Use this simple account only for the class demonstration.
+The manual seed script resets the demo account's password but does not change its existing email or creation date. Verify `test` / `test` by signing in through the deployed app before submitting the credentials.
 
 ## Authentication and sessions
 
@@ -168,6 +170,6 @@ Frontend scripts are in `public/js/`. Express routes and database/API code are i
 - Keep the complete project and current README in the GitHub repository. Confirm `.env` is not committed.
 - Keep the deployed app available at its public Render URL.
 - Store MongoDB, Gemini, and session secrets in Render's private Environment settings.
-- Seed the required `test` / `test` account in the database used by Render, then verify it can sign in through the live app.
+- Verify the automatically created `test` / `test` account can sign in through the live app.
 - Submit the GitHub repository URL, Render app URL, and verified demo login details.
 - Be prepared to explain the authentication flow, MongoDB collections, Gemini input/output, and how the app validates and displays the analysis.

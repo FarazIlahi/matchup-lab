@@ -5,6 +5,7 @@ const path = require("path");
 const session = require("express-session");
 const MongoStore = require("connect-mongo");
 const { connectToDatabase } = require("./src/db");
+const { ensureDemoAccount } = require("./src/seed-demo");
 const createAuthRouter = require("./src/auth");
 const createMatchupRouter = require("./src/matchups");
 
@@ -66,12 +67,24 @@ app.use("/api/auth", createAuthRouter());
 app.use("/api/matchups", createMatchupRouter());
 
 async function startServer() {
+  let databaseConnected = false;
+
   if (mongoUri) {
     try {
       await connectToDatabase(mongoUri, databaseName);
+      databaseConnected = true;
       console.log("Connected to MongoDB.");
     } catch (error) {
       console.error("Could not connect to MongoDB:", error.message);
+    }
+  }
+
+  if (databaseConnected) {
+    try {
+      await ensureDemoAccount();
+      console.log("Demo account is ready.");
+    } catch (error) {
+      console.error("Could not prepare the demo account:", error.message);
     }
   }
 
