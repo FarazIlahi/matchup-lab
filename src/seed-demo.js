@@ -17,10 +17,10 @@ async function seedDemoAccount() {
   await getCollection("users").updateOne(
     { username: "test" },
     {
+      $set: { passwordHash },
       $setOnInsert: {
         username: "test",
         email: "test@example.com",
-        passwordHash,
         createdAt: new Date()
       }
     },

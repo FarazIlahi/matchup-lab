@@ -79,7 +79,11 @@ The project memo requires a test account with username `test` and password `test
 npm run seed:demo
 ```
 
-The script stores a bcrypt password hash, not the plain-text password. It only inserts the account if username `test` does not already exist; it does not reset an existing account's password. If `test` already exists with a different password, `test` / `test` will not work until that demo account is corrected. Verify the credentials by signing in through the deployed app before submitting them. Use this simple account only for the class demonstration.
+The script stores a bcrypt password hash, not the plain-text password. It creates the account if it is missing and resets the password hash to `test` each time it runs. Run it only against the database you intend to use for the class demo. Verify the credentials by signing in through the deployed app before submitting them. Use this simple account only for the class demonstration.
+
+## Authentication and sessions
+
+The app includes separate signup and sign-in pages. Signup validates the username, email, and an eight-character minimum password, then hashes the password with bcrypt before storing it. Login accepts a username or email and compares the submitted password with the stored hash. Successful signup or login creates a server-side Express session stored in MongoDB; protected dashboard, matchup, and history API routes require that signed-in session. Signing out destroys the session.
 
 ## Database schema
 
