@@ -32,10 +32,10 @@ Requirements: Node.js with npm, a MongoDB database, and a Gemini API key/model e
 2. Install packages:
 
    ```bash
-   npm install
+   npm ci
    ```
 
-3. Copy `.env.example` to `.env` and fill in the values below.
+3. Copy `.env.example` to `.env` and fill in the values below. Keep the real values private.
 4. Start the server:
 
    ```bash
@@ -46,25 +46,40 @@ Requirements: Node.js with npm, a MongoDB database, and a Gemini API key/model e
 
 | Variable | Purpose |
 | --- | --- |
-| `PORT` | Port for the web server; defaults to `3000`. |
+| `PORT` | Port for the web server; defaults to `3000` locally. Render sets this automatically, so do not set it in Render. |
 | `MONGODB_URI` | MongoDB connection string. |
 | `MONGODB_DB` | Database name; defaults to `matchupLab`. |
-| `SESSION_SECRET` | Random private value used to sign session cookies. |
+| `SESSION_SECRET` | Random private value used to sign session cookies. Required in production. |
 | `GEMINI_API_KEY` | Private API key used by the server for Gemini requests. |
 | `GEMINI_MODEL` | Gemini model name enabled for the API key. |
-| `GEMINI_FALLBACK_MODEL` | Optional backup model used if the primary model is overloaded; defaults to `gemini-3.6-flash`. |
+| `GEMINI_FALLBACK_MODEL` | Optional backup model used if the primary model is overloaded; the code defaults to `gemini-3.6-flash`. |
+| `NODE_ENV` | Set to `production` in Render to enable production cookie and proxy settings. |
 
-Keep `.env` private. It is excluded from Git by `.gitignore`. Do not put API keys in frontend JavaScript or commit them to GitHub.
+Keep `.env` private. It is excluded from Git by `.gitignore`. Do not put API keys in frontend JavaScript, paste secrets into issues or chat, or commit them to GitHub. In Render, add each value in the service's Environment settings. Use a unique production `SESSION_SECRET`; do not use the local fallback secret.
+
+## Deploy on Render
+
+The app is deployed as a Render Node web service connected to the `main` branch of the GitHub repository. For a new service, use these settings:
+
+| Setting | Value |
+| --- | --- |
+| Runtime | Node |
+| Root directory | Leave blank; the app is at the repository root. |
+| Build command | `npm ci` |
+| Start command | `npm start` |
+| Environment | Add `NODE_ENV=production` and the required secrets listed above. Render supplies `PORT`. |
+
+Add the service's outbound IP ranges to the MongoDB Atlas project's **Security > Network Access** list. In Render, find the ranges under the service's **Connect > Outbound** menu. Add the listed CIDR ranges instead of opening Atlas to all IP addresses. Once the Render service is linked to GitHub, pushes to its linked branch trigger a new deploy.
 
 ## Demo account
 
-The project memo asks for a test account with username `test` and password `test`. With `MONGODB_URI` configured, create or prepare that account by running:
+The project memo requires a test account with username `test` and password `test`. To create it in the same Atlas database used by Render, set `MONGODB_URI` and `MONGODB_DB` in your local `.env` to that database, make sure Atlas permits your computer's current IP, and run:
 
 ```bash
 npm run seed:demo
 ```
 
-The seed script hashes the password before storing it. Use this simple account only for the class demonstration.
+The script stores a bcrypt password hash, not the plain-text password. It only inserts the account if username `test` does not already exist; it does not reset an existing account's password. If `test` already exists with a different password, `test` / `test` will not work until that demo account is corrected. Verify the credentials by signing in through the deployed app before submitting them. Use this simple account only for the class demonstration.
 
 ## Database schema
 
@@ -95,7 +110,7 @@ The app uses three MongoDB collections:
 
 ### `sessions`
 
-Managed by `connect-mongo`. It stores Express login sessions so a user can stay signed in between requests. The session cookie is HTTP-only and configured to use secure cookies in production.
+Managed by `connect-mongo`. It stores Express login sessions so a user can stay signed in between requests. The session cookie is HTTP-only and uses `SameSite=Lax`; it is secure in production. In production the Express app trusts the hosting proxy so HTTPS session cookies work behind Render.
 
 ## Gemini input and output
 
@@ -146,8 +161,9 @@ Frontend scripts are in `public/js/`. Express routes and database/API code are i
 
 ## Submission checklist
 
-- Push the complete project to a GitHub repository.
-- Deploy the app to an internet-accessible host so the professor can open it.
-- Configure MongoDB and Gemini environment variables in the host's private settings.
-- Run `npm run seed:demo` against the deployed database and verify the `test` account works.
-- Submit the GitHub repository URL, deployed app URL, and demo login details.
+- Keep the complete project and current README in the GitHub repository. Confirm `.env` is not committed.
+- Keep the deployed app available at its public Render URL.
+- Store MongoDB, Gemini, and session secrets in Render's private Environment settings.
+- Seed the required `test` / `test` account in the database used by Render, then verify it can sign in through the live app.
+- Submit the GitHub repository URL, Render app URL, and verified demo login details.
+- Be prepared to explain the authentication flow, MongoDB collections, Gemini input/output, and how the app validates and displays the analysis.
